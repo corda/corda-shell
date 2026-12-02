@@ -78,9 +78,8 @@ pipeline {
                             snykTokenId: "${env.SNYK_API_KEY}",
                             monitor: true,
                             modules: [
-                                    [name: 'standalone-shell',      artifact: 'cordapp'],
-                                    [name: 'archive-service-demo', artifact: 'cordapp'],
-                                    [name: 'archive-service-main', artifact: 'fatJar'],
+                                    [name: 'standalone-shell',      artifact: 'fatJar'],
+                                    [name: 'shell',                 artifact: 'fatJar'],
                             ]
                     )
                 }
