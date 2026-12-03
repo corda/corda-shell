@@ -1,4 +1,4 @@
-@Library('corda-shared-build-pipeline-steps')
+@Library('corda-shared-build-pipeline-steps@5.3')
 import static com.r3.build.BuildControl.killAllExistingBuildsForJob
 
 killAllExistingBuildsForJob(env.JOB_NAME, env.BUILD_NUMBER.toInteger())
@@ -55,6 +55,7 @@ pipeline {
         CORDA_BUILD_EDITION = "${buildEdition}"
         CORDA_USE_CACHE = "corda-remotes"
         SNYK_TOKEN = "c4-os-snyk-shell"
+        SNYK_API_KEY = "c4-ent-snyk"
         JAVA_HOME="/usr/lib/jvm/java-17-amazon-corretto"
     }
 
@@ -67,10 +68,14 @@ pipeline {
             steps {
                 script {
                     // Invoke Snyk for each Gradle sub project we wish to scan
-                    def modulesToScan = ['standalone-shell', 'shell']
-                    modulesToScan.each { module ->
-                        snykSecurityScan(env.SNYK_TOKEN, "--sub-project=$module --configuration-matching='^runtimeClasspath\$' --prune-repeated-subdependencies --debug --target-reference='${env.BRANCH_NAME}' --project-tags=Branch='${env.BRANCH_NAME.replaceAll("[^0-9|a-z|A-Z]+","_")}'")
-                    }
+                    snykCordaScan(
+                            snykTokenId: "${env.SNYK_API_KEY}",
+                            monitor: true,
+                            modules: [
+                                    [name: 'standalone-shell',      artifact: 'fatJar'],
+                                    [name: 'shell',                 artifact: 'fatJar'],
+                            ]
+                    )
                 }
             }
         }
