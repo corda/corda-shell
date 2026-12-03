@@ -1,4 +1,4 @@
-@Library('corda-shared-build-pipeline-steps')
+@Library('corda-shared-build-pipeline-steps@5.3')
 import static com.r3.build.BuildControl.killAllExistingBuildsForJob
 
 killAllExistingBuildsForJob(env.JOB_NAME, env.BUILD_NUMBER.toInteger())
@@ -62,16 +62,12 @@ pipeline {
     stages {
 
         stage('Snyk Security') {
-//             when {
-//                 expression { isRelease || isReleaseBranch }
-//             }
+            when {
+                expression { isRelease || isReleaseBranch }
+            }
             steps {
                 script {
                     // Invoke Snyk for each Gradle sub project we wish to scan
-//                     def modulesToScan = ['standalone-shell', 'shell']
-//                     modulesToScan.each { module ->
-//                         snykSecurityScan(env.SNYK_TOKEN, "--sub-project=$module --configuration-matching='^runtimeClasspath\$' --prune-repeated-subdependencies --debug --target-reference='${env.BRANCH_NAME}' --project-tags=Branch='${env.BRANCH_NAME.replaceAll("[^0-9|a-z|A-Z]+","_")}'")
-//                     }
                     snykCordaScan(
                             snykTokenId: "${env.SNYK_API_KEY}",
                             monitor: true,
