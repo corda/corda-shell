@@ -11,4 +11,21 @@ ignore:
           not susceptible to this vulnerability.
         expires: 2029-08-01T01:00:00.000Z
         created: 2024-05-30T10:37:19.923Z
+  SNYK-JAVA-ORGGLASSFISHJAXB-24334069:
+    - '*':
+        reason: >-
+          CVE-2026-12603: This vulnerability relates to uncontrolled recursion in
+          JAXB's DOMScanner.visit(), which crashes the thread with a
+          StackOverflowError when an application passes an untrusted, deeply
+          nested DOM tree to JAXB (for example SAAJ MessageFactory.createMessage,
+          a JAXB Binder or Unmarshaller.unmarshal(Node)). jaxb-runtime 2.3.1
+          reaches the Corda Shell only through net.corda:corda-core and
+          hibernate-core 5.6.15.Final. The shell has no JAXB or Hibernate code, and
+          Hibernate's only JAXB call is Unmarshaller.unmarshal(XMLEventReader)
+          (StAX, not DOM) on its own mapping files, so no untrusted XML or DOM tree
+          ever reaches DOMScanner. The fixed versions (3.0.0-M2 and later)
+          implement jakarta.xml.bind, which Hibernate 5.6 (javax.xml.bind) cannot
+          use. Therefore the Corda Shell is not susceptible to this vulnerability.
+        expires: 2027-12-14T00:00:00.000Z
+        created: 2026-12-14T00:00:00.000Z
 patch: {}
