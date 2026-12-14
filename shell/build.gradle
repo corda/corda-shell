@@ -49,6 +49,8 @@ dependencies {
     implementation "info.picocli:picocli:$picocliVersion"
     implementation "com.typesafe:config:$typesafeConfigVersion"
     implementation "com.google.guava:guava:$guavaVersion"
+    // javax.annotation.concurrent.ThreadSafe (StringToMethodCallParser); Guava stopped bringing jsr305 in 33.4.
+    compileOnly "com.google.code.findbugs:jsr305:$jsr305Version"
     implementation "org.apache.commons:commons-lang3:$commonsLang3Version"
     implementation "com.github.ben-manes.caffeine:caffeine:$caffeineVersion"
     implementation "org.apache.artemis:artemis-commons:$artemisVersion"
