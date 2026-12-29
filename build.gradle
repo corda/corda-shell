@@ -163,6 +163,37 @@ allprojects {
                 // These dependencies are forced in-sync with Corda OS 4.11.
                 force "org.apache.commons:commons-configuration2:$commonsConfiguration2Version"
                 force "org.apache.commons:commons-dbcp2:$commonsDbcpVersion"
+
+                eachDependency { details ->
+                    // SNYK-JAVA-IONETTY-24632900 / CVE-2026-147407 and related Netty issues, fixed in 4.1.142.Final
+                    if (details.requested.group == 'io.netty' && details.requested.name.startsWith('netty-')) {
+                        if (details.requested.name.startsWith('netty-tcnative')) {
+                            details.useVersion tcnativeVersion
+                        } else {
+                            details.useVersion nettyVersion
+                        }
+                    }
+
+                    // SNYK-JAVA-COMFASTERXMLJACKSONCORE-24426171 / CVE-2026-142546 and related issues, fixed in 2.21.10
+                    // jackson-annotations only has major.minor versions, so let jackson-databind dictate which version to use.
+                    // jackson-module-kotlin must stay on the version that Corda uses with Kotlin 1.2.71.
+                    if ((details.requested.group == 'com.fasterxml.jackson.core' && details.requested.name != 'jackson-annotations') ||
+                            details.requested.group == 'com.fasterxml.jackson.dataformat' ||
+                            details.requested.group == 'com.fasterxml.jackson.datatype') {
+                        details.useVersion jacksonVersion
+                    }
+
+                    // SNYK-JAVA-COMGOOGLEGUAVA-24504169 / CVE-2026-118042, fixed in guava@33.8.0-jre
+                    if (details.requested.group == 'com.google.guava' && details.requested.name == 'guava') {
+                        details.useVersion guavaVersion
+                    }
+
+                    // SNYK-JAVA-ORGOBJENESIS-21755439 / CVE-2026-116486
+                    // objenesis is a transitive dependency of kryo@4.0.2, fixed in objenesis@3.6
+                    if (details.requested.group == 'org.objenesis' && details.requested.name == 'objenesis') {
+                        details.useVersion objenesisVersion
+                    }
+                }
             }
         }
     }
