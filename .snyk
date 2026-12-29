@@ -24,11 +24,21 @@ ignore:
   SNYK-JAVA-ORGAPACHEACTIVEMQ-15423960:
     - '*':
         reason: >-
-          CVE-2026-27446: This vulnerability is reported for Apache Artemis.
-          This version Corda is built with an R3-specific version of Artemis
-          that resolves this issue.
+          CVE-2026-27446: This is a missing-authentication issue in Artemis
+          Core federation, where a client that has not logged in can make a
+          broker open a federation connection to a server chosen by the
+          attacker. This is already fixed in Corda 4.11, which uses R3's fork
+          of Artemis (org.apache.activemq:artemis-server@2.19.2_r3). The fork
+          back-ports the upstream fix from Artemis 2.52.0, see
+          https://github.com/corda/activemq-artemis/pull/4. The broker now
+          rejects a federation request unless the client has logged in and has
+          a role that is allowed to use federation, and Corda does not allow
+          any role. Snyk still reports the issue because it only compares
+          version numbers. Hence Corda is not impacted by this vulnerability.
+          Fix : org.apache.activemq:artemis-server@2.19.2_r3 (R3 fork), already in use
+          Recommended : No action needed, already fixed
         expires: 2029-08-01T00:00:00.000Z
-        created: 2026-06-23T08:50:17.384Z
+        created: 2026-12-29T00:00:00.000Z
   SNYK-JAVA-ORGAPACHEACTIVEMQ-9598037:
     - '*':
         reason: >-
