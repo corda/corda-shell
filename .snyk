@@ -5,308 +5,179 @@ ignore:
   SNYK-JAVA-ORGJETBRAINSKOTLIN-2628385:
     - '*':
         reason: >-
-          CVE-2022-24329: This is a build time vulnerability. It relates to the
-          inability to lock dependencies for Kotlin Multiplatform Gradle
-          Projects. At build time for Corda we do not use Multiplatform Gradle
-          Projects so are not affected by this vulnerability. In addition as it
-          is a build time vulnerability released artifacts are not affected.
+          CVE-2022-24329: Dependencies cannot be locked in Kotlin
+          Multiplatform Gradle projects. This only affects the build of
+          Multiplatform projects. Corda Shell is not a Multiplatform project,
+          and the released jars are not affected. It is fixed in Kotlin 1.6.0,
+          which needs a newer Kotlin than the one used with Corda 4.11. Hence
+          Corda Shell is not impacted by this vulnerability.
         expires: 2029-08-01T00:00:00.000Z
         created: 2026-06-23T08:50:40.586Z
   SNYK-JAVA-ORGJETBRAINSKOTLIN-2393744:
     - '*':
         reason: >-
-          CVE-2020-29582: This vulnerability relates to information exposure via
-          creation of temporary files (via Kotlin functions) with insecure
-          permissions. Corda does not use any of the vulnerable functions so it
-          not susceptible to this vulnerability.
+          CVE-2020-29582: The Kotlin functions createTempDir and
+          createTempFile create files that other local users can read. Neither
+          Corda Shell nor any of its dependencies calls these functions. It is
+          fixed in Kotlin 2.1.0, which needs a newer Kotlin than the one used
+          with Corda 4.11. Hence Corda Shell is not impacted by this
+          vulnerability.
         expires: 2029-08-01T00:00:00.000Z
         created: 2026-06-23T08:50:38.215Z
   SNYK-JAVA-ORGAPACHEACTIVEMQ-15423960:
     - '*':
         reason: >-
-          CVE-2026-27446: This is a missing-authentication issue in Artemis
-          Core federation, where a client that has not logged in can make a
+          CVE-2026-27446: A client that has not logged in can make an Artemis
           broker open a federation connection to a server chosen by the
-          attacker. This is already fixed in Corda 4.11, which uses R3's fork
-          of Artemis (org.apache.activemq:artemis-server@2.19.2_r3). The fork
-          back-ports the upstream fix from Artemis 2.52.0, see
-          https://github.com/corda/activemq-artemis/pull/4. The broker now
-          rejects a federation request unless the client has logged in and has
-          a role that is allowed to use federation, and Corda does not allow
-          any role. Snyk still reports the issue because it only compares
-          version numbers. Hence Corda is not impacted by this vulnerability.
-          Fix : org.apache.activemq:artemis-server@2.19.2_r3 (R3 fork), already in use
-          Recommended : No action needed, already fixed
+          attacker. This is fixed in R3's fork of Artemis (2.19.2_r3) that
+          Corda 4.11 uses, see
+          https://github.com/corda/activemq-artemis/pull/4. Snyk still reports
+          it because it only compares version numbers. Hence Corda Shell is
+          not impacted by this vulnerability.
         expires: 2029-08-01T00:00:00.000Z
         created: 2026-12-29T00:00:00.000Z
   SNYK-JAVA-ORGAPACHEACTIVEMQ-9598037:
     - '*':
         reason: >-
-          CVE-2025-27427: This vulnerability allows a user with queue creation
-          permissions to improperly modify an addresses routing type without
-          having address-creation permissions. In Corda Artemis is embedded or
-          used in tightly controlled external configurations accessible only to
-          trusted Corda nodes under authenticated conditions. There are no
-          untrusted users with the permissions needed to exploit the
-          vulnerability. Therefore Corda is not susceptible to this
-          vulnerability. 
+          CVE-2025-27427: An Artemis user who can create a queue can change
+          the routing type of an address without the permission to create that
+          address. Corda Shell connects to a node as an RPC client and never
+          starts an Artemis broker. It is fixed in Artemis 2.40.0, which needs
+          Java 17. Hence Corda Shell is not impacted by this vulnerability.
         expires: 2029-08-01T00:00:00.000Z
         created: 2026-06-23T08:50:19.626Z
   SNYK-JAVA-ORGAPACHEACTIVEMQ-9689862:
     - '*':
         reason: >-
-          CVE-2025-27391: This vulnerability allows sensitive information to be
-          written to the Corda log file when debugging is enabled. Debug logging
-          is an exceptional (and temporary) configuration, and the expectation
-          is that logs are only accessed by trusted administrators.
+          CVE-2025-27391: Artemis writes broker properties, which can include
+          passwords, to the log at debug level. Corda Shell connects to a node
+          as an RPC client and never starts an Artemis broker. It is fixed in
+          Artemis 2.40.0, which needs Java 17. Hence Corda Shell is not
+          impacted by this vulnerability.
         expires: 2029-08-01T00:00:00.000Z
         created: 2026-06-23T08:50:21.967Z
   SNYK-JAVA-ORGAPACHEACTIVEMQ-9689863:
     - '*':
         reason: >-
-          CVE-2025-27391: This vulnerability allows sensitive information to be
-          written to the Corda log file when debugging is enabled. Debug logging
-          is an exceptional (and temporary) configuration, and the expectation
-          is that logs are only accessed by trusted administrators.
+          CVE-2025-27391: Artemis writes broker properties, which can include
+          passwords, to the log at debug level. Corda Shell connects to a node
+          as an RPC client and never starts an Artemis broker. It is fixed in
+          Artemis 2.40.0, which needs Java 17. Hence Corda Shell is not
+          impacted by this vulnerability.
         expires: 2029-08-01T00:00:00.000Z
         created: 2026-06-23T08:50:24.062Z
   SNYK-JAVA-ORGAPACHEACTIVEMQ-9689864:
     - '*':
         reason: >-
-          CVE-2025-27391: This vulnerability allows sensitive information to be
-          written to the Corda log file when debugging is enabled. Debug logging
-          is an exceptional (and temporary) configuration, and the expectation
-          is that logs are only accessed by trusted administrators.
+          CVE-2025-27391: Artemis writes broker properties, which can include
+          passwords, to the log at debug level. Corda Shell connects to a node
+          as an RPC client and never starts an Artemis broker. It is fixed in
+          Artemis 2.40.0, which needs Java 17. Hence Corda Shell is not
+          impacted by this vulnerability.
         expires: 2029-08-01T00:00:00.000Z
         created: 2026-06-23T08:50:26.458Z
   SNYK-JAVA-COMSUNXMLFASTINFOSET-24222389:
     - '*':
         reason: >-
-          CVE-2026-148633: This is a memory allocation issue in the Fast
-          Infoset decoders (Decoder, SAXDocumentParser, StAXDocumentParser and
-          DOMDocumentParser), which can cause an OutOfMemoryError when an
-          application parses an untrusted Fast Infoset (binary XML) document.
-          FastInfoset is only pulled in transitively by
-          hibernate-core@5.6.15.Final via jaxb-runtime@2.3.1. Corda does not
-          use the Fast Infoset format or call any of these decoders, and
-          Hibernate reads only its own text XML configuration and mapping
-          files. Hence Corda is not impacted by this vulnerability.
-          This issue is fixed in newer versions (2.1.2), but those versions
-          are built for Java 11 and are not compatible with the Corda 4.11
-          baseline (Java 8 and Kotlin 1.2.71).
-          Fix : com.sun.xml.fastinfoset:FastInfoset@2.1.2
-          Compatibility : java 11
-          Recommended : Upgrade to Corda 4.12
+          CVE-2026-148633: Reading an untrusted Fast Infoset (binary XML)
+          document can exhaust memory. FastInfoset is only present because
+          Hibernate uses JAXB. Corda Shell does not read Fast Infoset
+          documents. It is fixed in FastInfoset 2.1.2, which needs Java 11.
+          Hence Corda Shell is not impacted by this vulnerability.
         expires: 2029-08-01T00:00:00.000Z
         created: 2026-12-28T00:00:00.000Z
   SNYK-JAVA-IOMICROMETER-19233327:
     - '*':
         reason: >-
-          CVE-2026-59296: This is a CRLF injection issue in Micrometer's
-          DatadogStatsdLineBuilder, EtsyStatsdLineBuilder and
-          LoggingMeterRegistry. micrometer-core is only pulled in transitively
-          by artemis-server, to support Artemis's optional metrics plugin.
-          Corda's embedded broker configuration (SecureArtemisConfiguration)
-          never registers a metrics plugin, so none of these classes are used.
-          Hence Corda is not impacted by this vulnerability.
-          This issue is fixed in newer versions (1.16.7, 1.17.1), but those
-          versions carry Kotlin metadata that the Kotlin 1.2.71 compiler used
-          by Corda 4.11 cannot read, so Corda does not compile with them on
-          the classpath. So we stay on the version that artemis-
-          server@2.19.2_r3 brings in.
-          Fix : io.micrometer:micrometer-core@1.16.7, @1.17.1
-          Compatibility : a Kotlin compiler newer than 1.2.71
-          Recommended : Upgrade to Corda 4.12
+          CVE-2026-59296: Micrometer's StatsD line builders and
+          LoggingMeterRegistry allow CRLF injection. Corda Shell does not use
+          Micrometer. It is only on the classpath because of the Artemis
+          broker jar. It is fixed in Micrometer 1.16.7, which needs a newer
+          Kotlin than the 1.2.71 used by Corda 4.11. Hence Corda Shell is not
+          impacted by this vulnerability.
         expires: 2029-08-01T00:00:00.000Z
         created: 2026-12-29T00:00:00.000Z
   SNYK-JAVA-IOMICROMETER-19256585:
     - '*':
         reason: >-
-          CVE-2026-59295: This is a memory leak in Micrometer's
-          MicrometerHttpClientInterceptor, which an application has to
-          register on an Apache HttpClient to collect metrics. micrometer-core
-          is only pulled in transitively by artemis-server, to support
-          Artemis's optional metrics plugin. Corda does not use Micrometer and
-          never registers this interceptor. Hence Corda is not impacted by
-          this vulnerability.
-          This issue is fixed in newer versions (1.16.7, 1.17.1), but those
-          versions carry Kotlin metadata that the Kotlin 1.2.71 compiler used
-          by Corda 4.11 cannot read, so Corda does not compile with them on
-          the classpath. So we stay on the version that artemis-
-          server@2.19.2_r3 brings in.
-          Fix : io.micrometer:micrometer-core@1.16.7, @1.17.1
-          Compatibility : a Kotlin compiler newer than 1.2.71
-          Recommended : Upgrade to Corda 4.12
+          CVE-2026-59295: Micrometer's MicrometerHttpClientInterceptor leaks
+          memory. Corda Shell does not use Micrometer. It is only on the
+          classpath because of the Artemis broker jar. It is fixed in
+          Micrometer 1.16.7, which needs a newer Kotlin than the 1.2.71 used
+          by Corda 4.11. Hence Corda Shell is not impacted by this
+          vulnerability.
         expires: 2029-08-01T00:00:00.000Z
         created: 2026-12-29T00:00:00.000Z
   SNYK-JAVA-ORGAPACHEACTIVEMQ-20159147:
     - '*':
         reason: >-
-          CVE-2026-57967: This is a missing-authentication issue in the
-          Artemis CORE protocol SESSION_REATTACH handling, allowing an attacker
-          who can reach a broker port to take over an existing session. The
-          Corda P2P broker and RPC admin acceptors require mutual TLS with
-          certificates issued by the network root CA or the node itself, so an
-          unauthenticated attacker cannot establish a connection to them. The
-          RPC acceptor is intended to be reachable only from trusted internal
-          networks, and exploitation additionally requires identifying a live
-          session; operators can further reduce exposure by enabling RPC TLS
-          (rpcSettings.useSsl) and restricting network access to the RPC port.
-          This issue is fixed in newer versions (2.50.0, 2.57.0), but those
-          versions are not compatible with Java 8 and Kotlin 1.2.71
-          Fix : org.apache.activemq:artemis-server@2.57.0,
-          org.apache.activemq:artemis-amqp-protocol@2.50.0
-          Compatibility : java 17 , kotlin 1.9.20
-          Recommended : Upgrade to Corda 4.12
+          CVE-2026-57967: A client that has not logged in can reattach to an
+          existing Artemis session if it knows the session identifier. Corda
+          Shell connects to a node as an RPC client and never starts an
+          Artemis broker. It is fixed in Artemis 2.57.0, which needs Java 17.
+          Hence Corda Shell is not impacted by this vulnerability.
         expires: 2029-08-01T00:00:00.000Z
         created: 2026-10-13T00:00:00.000Z
   SNYK-JAVA-ORGAPACHEACTIVEMQ-20159298:
     - '*':
         reason: >-
-          CVE-2026-49364: This is a missing-authentication issue in the Artemis
-          cluster connection handshake, where a broker that learns about a peer
-          through cluster discovery (UDP broadcast or JGroups) sends its cluster
-          credentials to that peer before it is authenticated, so an attacker
-          on the discovery network could capture the cluster user's
-          credentials. Corda's embedded P2P and RPC brokers are not clustered:
-          no cluster connection, discovery group or broadcast group is
-          configured, and the cluster password is set to a random 128-bit value
-          that is never shared (SecureArtemisConfiguration), so there is no
-          cluster handshake and no credentials to capture. Corda clients
-          connect to statically configured addresses and never use discovery.
-          Where a node is configured to use an external Artemis broker
-          (messagingServerExternal), that broker is deployed and managed by
-          the operator, who must not enable cluster discovery on untrusted
-          networks.
-          This issue is fixed in newer versions (2.57.0), but those versions
-          are not compatible with Java 8 and Kotlin 1.2.71.
-          Fix : org.apache.artemis:artemis-core-client@2.57.0
-          Compatibility : java 17 , kotlin 1.9.20
-          Recommended : Upgrade to Corda 4.12
+          CVE-2026-49364: Artemis brokers in a cluster send their cluster
+          credentials before the other broker has been authenticated. Corda
+          Shell connects to a node as an RPC client and never starts an
+          Artemis broker. It is fixed in Artemis 2.57.0, which needs Java 17.
+          Hence Corda Shell is not impacted by this vulnerability.
         expires: 2029-08-01T00:00:00.000Z
         created: 2026-12-08T00:00:00.000Z
   SNYK-JAVA-ORGAPACHEACTIVEMQ-20159299:
     - '*':
         reason: >-
-          CVE-2026-49364: This is a missing-authentication issue in Artemis
-          cluster discovery, where a broker trusts unauthenticated UDP
-          multicast/JGroups discovery announcements and sends the cluster
-          user's credentials to an attacker-advertised peer. It is only
-          exploitable when a cluster connection uses a broadcast/discovery
-          group. Corda's embedded P2P and RPC brokers do not configure any
-          broadcast groups, discovery groups or cluster connections, the
-          cluster password is set to a random 128-bit value as clustering is
-          not used, and JGroups is excluded from the classpath. Corda clients
-          connect to statically configured addresses and never use discovery.
-          Where a node is configured to use an external Artemis broker
-          (messagingServerExternal), that broker is deployed and managed by
-          the operator, who must not enable discovery on untrusted networks.
-          As the vulnerable functionality is never used, Corda is not
-          impacted by this vulnerability.
-          This issue is fixed in newer versions (2.57.0), but those versions
-          are not compatible with Java 8 and Kotlin 1.2.71.
-          Fix : org.apache.artemis:artemis-server@2.57.0,
-          org.apache.artemis:artemis-core-client@2.57.0
-          Compatibility : java 17 , kotlin 1.9.20
-          Recommended : Upgrade to Corda 4.12
+          CVE-2026-49364: Artemis brokers in a cluster send their cluster
+          credentials before the other broker has been authenticated. Corda
+          Shell connects to a node as an RPC client and never starts an
+          Artemis broker. It is fixed in Artemis 2.57.0, which needs Java 17.
+          Hence Corda Shell is not impacted by this vulnerability.
         expires: 2029-08-01T00:00:00.000Z
         created: 2026-11-05T00:00:00.000Z
   SNYK-JAVA-ORGAPACHEACTIVEMQ-20186768:
     - '*':
         reason: >-
-          CVE-2026-49362: This is a missing-authentication issue in the Artemis
-          CORE protocol handler, allowing a client that has opened a connection
-          to a CORE acceptor to create durable queues before authenticating.
-          The impact is limited to availability (resource consumption on the
-          broker); it does not allow messages, transactions or vault data to be
-          read or modified. In Corda, the P2P broker acceptor requires mutual TLS
-          with a certificate issued by the network root CA, and the RPC admin
-          acceptor requires mutual TLS with the node's own certificate, so an
-          unauthenticated attacker cannot establish a connection to either of
-          them. The RPC acceptor is intended to be reachable only from trusted
-          internal networks; operators must restrict network access to the RPC
-          port, as enabling RPC TLS (rpcSettings.useSsl) does not require client
-          certificates and does not mitigate this issue on its own.
-          Where a node is configured to use an external Artemis broker
-          (messagingServerExternal), that broker is deployed and managed by
-          the operator, who must restrict network access to its acceptors.
-          This issue is fixed in newer versions (2.57.0), but those versions
-          are not compatible with Java 8 and Kotlin 1.2.71.
-          Fix : org.apache.artemis:artemis-server@2.57.0
-          Compatibility : java 17 , kotlin 1.9.20
-          Recommended : Upgrade to Corda 4.12
+          CVE-2026-49362: A client that has not logged in can create queues on
+          an Artemis broker. Corda Shell connects to a node as an RPC client
+          and never starts an Artemis broker. It is fixed in Artemis 2.57.0,
+          which needs Java 17. Hence Corda Shell is not impacted by this
+          vulnerability.
         expires: 2029-08-01T00:00:00.000Z
         created: 2026-11-05T00:00:00.000Z
   SNYK-JAVA-ORGAPACHEACTIVEMQ-20186821:
     - '*':
         reason: >-
-          CVE-2026-57822: This is a deserialization issue in Artemis
-          message-based management requests, exploitable only by an
-          authenticated client holding the MANAGE permission on the management
-          address. Corda's embedded P2P and RPC brokers grant no role or any
-          permission on the management address, so such requests are rejected
-          before any parameters are processed. Broker logins are also limited
-          to the node itself, peers with network-issued certificates and
-          operator-configured RPC users. In addition, the node installs a
-          JVM-wide deserialization filter that rejects all non-primitive
-          classes. As the vulnerable functionality is never reachable, Corda
-          is not impacted by this vulnerability.
-          This issue is fixed in newer versions (2.50.0, 2.57.0), but those
-          versions are not compatible with Java 8 and Kotlin 1.2.71.
-          Fix : org.apache.activemq:artemis-core-client@2.57.0,
-          org.apache.activemq:artemis-amqp-protocol@2.50.0
-          Compatibility : java 17 , kotlin 1.9.20
-          Recommended : Upgrade to Corda 4.12
+          CVE-2026-57822: An Artemis client with the manage permission can
+          send a management request that makes the broker deserialize
+          untrusted data. Corda Shell connects to a node as an RPC client and
+          never starts an Artemis broker. It is fixed in Artemis 2.57.0, which
+          needs Java 17. Hence Corda Shell is not impacted by this
+          vulnerability.
         expires: 2029-08-01T00:00:00.000Z
         created: 2026-10-13T00:00:00.000Z
   SNYK-JAVA-ORGAPACHEACTIVEMQ-20260798:
     - '*':
         reason: >-
-          CVE-2026-49363: This is a missing-authentication issue in the Artemis
-          CORE protocol handler, allowing a client that has opened a connection
-          to a CORE acceptor to subscribe to the cluster topology before
-          authenticating and learn cluster member node IDs and connector
-          details. The impact is limited to information disclosure; it does not
-          allow messages to be read or broker state to be modified. Corda's
-          embedded P2P and RPC brokers are not clustered, so the only
-          information exposed is the broker's own randomly generated internal
-          node ID, which is not a Corda identity or key. In addition, the P2P
-          broker acceptor requires mutual TLS with a certificate issued by the
-          network root CA, and the RPC admin acceptor requires mutual TLS with
-          the node's own certificate, so an unauthenticated attacker cannot
-          establish a connection to either of them. The RPC acceptor is
-          intended to be reachable only from trusted internal networks;
-          operators must restrict network access to the RPC port.
-          Where a node is configured to use an external Artemis broker
-          (messagingServerExternal), that broker is deployed and managed by
-          the operator, who must restrict network access to its acceptors.
-          This issue is fixed in newer versions (2.57.0), but those versions
-          are not compatible with Java 8 and Kotlin 1.2.71.
-          Fix : org.apache.artemis:artemis-server@2.57.0
-          Compatibility : java 17 , kotlin 1.9.20
-          Recommended : Upgrade to Corda 4.12
+          CVE-2026-49363: A client that has not logged in can read the cluster
+          details of an Artemis broker. Corda Shell connects to a node as an
+          RPC client and never starts an Artemis broker. It is fixed in
+          Artemis 2.57.0, which needs Java 17. Hence Corda Shell is not
+          impacted by this vulnerability.
         expires: 2029-08-01T00:00:00.000Z
         created: 2026-11-05T00:00:00.000Z
   SNYK-JAVA-ORGGLASSFISHJAXB-24334069:
     - '*':
         reason: >-
-          CVE-2026-12603: This is an uncontrolled recursion issue in JAXB's
-          DOMScanner.visit(), which can crash the processing thread with a
-          StackOverflowError when an application passes an untrusted, deeply
-          nested DOM tree to JAXB. jaxb-runtime is only pulled in
-          transitively by hibernate-core@5.6.15.Final. Corda has no JAXB code
-          of its own, and Hibernate only calls JAXB with StAX readers (not
-          DOM) to read its own configuration and mapping XML files. Corda
-          registers its database entities as annotated classes and does not
-          pass XML received from outside to Hibernate, so untrusted data does
-          not reach DOMScanner. Hence Corda is not impacted by this
-          vulnerability.
-          This issue is fixed in newer versions (3.0.0-M2), but those versions
-          use the jakarta.xml.bind namespace and are not compatible with
-          Hibernate 5.6.15.Final (javax.xml.bind) used by Corda 4.11.
-          Fix : org.glassfish.jaxb:jaxb-runtime@3.0.0-M2
-          Compatibility : jakarta.xml.bind , Hibernate 6 or later
-          Recommended : Upgrade to Corda 4.15
+          CVE-2026-12603: Passing an untrusted, deeply nested DOM tree to JAXB
+          can crash the thread with a stack overflow. Corda Shell has no JAXB
+          code. Hibernate uses JAXB only to read its own XML configuration
+          files, and does not pass it a DOM tree. It is fixed in JAXB 3.0.0,
+          which does not work with the Hibernate 5.6 used by Corda 4.11. Hence
+          Corda Shell is not impacted by this vulnerability.
         expires: 2029-08-01T00:00:00.000Z
         created: 2026-12-28T00:00:00.000Z
 patch: {}
