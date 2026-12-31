@@ -196,6 +196,30 @@ allprojects {
                     if (details.requested.group == 'com.fasterxml.jackson.module' && details.requested.name == 'jackson-module-kotlin') {
                         details.useVersion jacksonKotlinVersion
                     }
+
+                    // SNYK-JAVA-ORGOW2ASM-21715451 / CVE-2026-112046
+                    // vulnerability in org.ow2.asm:asm@9.11, fixed in asm@9.11.1
+                    // asm comes in through corda-serialization (and other libraries bring older 9.x versions).
+                    // Keep every ASM 9 module at the fixed version.
+                    if (details.requested.group == 'org.ow2.asm' && details.requested.version?.startsWith('9.')) {
+                        details.useVersion asmVersion
+                    }
+
+                    // SNYK-JAVA-ORGOBJENESIS-21755439 / CVE-2026-116486
+                    // vulnerability in org.objenesis:objenesis@3.3, a transitive dependency of
+                    // co.paralleluniverse:quasar-core@0.9.3_r3 > com.esotericsoftware:kryo@5.5.0, fixed in objenesis@3.6
+                    if (details.requested.group == 'org.objenesis' && details.requested.name == 'objenesis') {
+                        details.useVersion objenesisVersion
+                    }
+
+                    // SNYK-JAVA-COMSUNXMLFASTINFOSET-24222389 / CVE-2026-148633
+                    // vulnerability in com.sun.xml.fastinfoset:FastInfoset@1.2.15, fixed in FastInfoset@2.1.2
+                    // FastInfoset@1.2.15 is a transitive dependency via net.corda:corda-core > org.hibernate:hibernate-core@5.6.15.Final
+                    // > org.glassfish.jaxb:jaxb-runtime@2.3.1. FastInfoset 2.x keeps the com.sun.xml.fastinfoset packages, and every
+                    // class and member jaxb-runtime 2.3.1 uses is still there. Review when Hibernate is upgraded.
+                    if (details.requested.group == 'com.sun.xml.fastinfoset' && details.requested.name == 'FastInfoset') {
+                        details.useVersion fastInfosetVersion
+                    }
                 }
             }
         }
