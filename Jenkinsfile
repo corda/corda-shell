@@ -1,4 +1,4 @@
-@Library('corda-shared-build-pipeline-steps')
+@Library('corda-shared-build-pipeline-steps@5.3')
 import static com.r3.build.BuildControl.killAllExistingBuildsForJob
 
 killAllExistingBuildsForJob(env.JOB_NAME, env.BUILD_NUMBER.toInteger())
@@ -54,7 +54,7 @@ pipeline {
         CORDA_ARTIFACTORY_PASSWORD = "${env.ARTIFACTORY_CREDENTIALS_PSW}"
         CORDA_BUILD_EDITION = "${buildEdition}"
         CORDA_USE_CACHE = "corda-remotes"
-        SNYK_TOKEN = "c4-os-snyk-shell"
+        SNYK_API_KEY = "c4-ent-snyk"
         JAVA_HOME="/usr/lib/jvm/java-17-amazon-corretto"
     }
 
@@ -67,10 +67,14 @@ pipeline {
             steps {
                 script {
                     // Invoke Snyk for each Gradle sub project we wish to scan
-                    def modulesToScan = ['standalone-shell', 'shell']
-                    modulesToScan.each { module ->
-                        snykSecurityScan(env.SNYK_TOKEN, "--sub-project=$module --configuration-matching='^runtimeClasspath\$' --prune-repeated-subdependencies --debug --target-reference='${env.BRANCH_NAME}' --project-tags=Branch='${env.BRANCH_NAME.replaceAll("[^0-9|a-z|A-Z]+","_")}'")
-                    }
+                    snykCordaScan(
+                            snykTokenId: "${env.SNYK_API_KEY}",
+                            monitor: true,
+                            modules: [
+                                    [name: 'standalone-shell',      artifact: 'fatJar'],
+                                    [name: 'shell',                 artifact: 'fatJar'],
+                            ]
+                    )
                 }
             }
         }
@@ -122,6 +126,38 @@ pipeline {
                 )
                 rtPublishBuildInfo(
                         serverId: 'R3-Artifactory',
+                        buildName: env.ARTIFACTORY_BUILD_NAME
+                )
+            }
+        }
+
+        // Temporary: also publish to the new Artifactory instance (software2) until we have switched over to it.
+        // Only the publishing goes to software2, dependencies are still resolved from software.
+        stage('Publish to Artifactory (software2)') {
+            when {
+                expression { params.DO_PUBLISH }
+            }
+            steps {
+                rtServer(
+                        id: 'R3-Artifactory-2',
+                        url: 'https://software2.r3.com/artifactory',
+                        credentialsId: 'artifactory-credentials-2'
+                )
+                rtGradleDeployer(
+                        id: 'deployer-2',
+                        serverId: 'R3-Artifactory-2',
+                        repo: isRelease ? 'corda-releases' : 'corda-dev'
+                )
+                rtGradleRun(
+                        usesPlugin: true,
+                        useWrapper: true,
+                        switches: publishOptions,
+                        tasks: 'artifactoryPublish',
+                        deployerId: 'deployer-2',
+                        buildName: env.ARTIFACTORY_BUILD_NAME
+                )
+                rtPublishBuildInfo(
+                        serverId: 'R3-Artifactory-2',
                         buildName: env.ARTIFACTORY_BUILD_NAME
                 )
             }
